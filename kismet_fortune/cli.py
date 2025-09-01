@@ -8,6 +8,19 @@ import typer
 app = typer.Typer(help="An evolutionary take on fortune-mod.")
 
 
+def _handle_fortune_errors(func):
+    """Handle common fortune generation errors."""
+    try:
+        return func()
+    except ValueError as e:
+        typer.echo(f"Configuration error: {e}", err=True)
+        typer.echo("Set GEMINI_API_KEY environment variable", err=True)
+        sys.exit(1)
+    except RuntimeError as e:
+        typer.echo(f"Error: {e}", err=True)
+        sys.exit(1)
+
+
 @app.command()
 def fortune(
     prompt: str = typer.Argument("Tell me my fortune", help="Prompt for fortune generation"),
@@ -16,10 +29,10 @@ def fortune(
 ) -> None:
     """Generate a fortune using AI."""
     if version:
-        typer.echo("kismet-fortune 0.2.0")
+        typer.echo("kismet-fortune 0.2.1")
         return
     
-    try:
+    def _generate_fortune():
         from .fortune import FortuneGenerator
         generator = FortuneGenerator()
         fortune_text = generator.generate(prompt)
@@ -29,14 +42,36 @@ def fortune(
             typer.echo(json.dumps(output, indent=2))
         else:
             typer.echo(fortune_text)
-            
-    except ValueError as e:
-        typer.echo(f"Configuration error: {e}", err=True)
-        typer.echo("Set GEMINI_API_KEY environment variable", err=True)
-        sys.exit(1)
-    except RuntimeError as e:
-        typer.echo(f"Error: {e}", err=True)
-        sys.exit(1)
+    
+    _handle_fortune_errors(_generate_fortune)
+
+
+@app.command()
+def visualize(
+    prompt: str = typer.Argument("Tell me my fortune", help="Prompt for visual fortune generation")
+) -> None:
+    """Generate a visual fortune using AI."""
+    def _generate_visual_fortune():
+        from .fortune import FortuneGenerator
+        generator = FortuneGenerator()
+        visual_fortune = generator.generate_visual(prompt)
+        typer.echo(visual_fortune)
+    
+    _handle_fortune_errors(_generate_visual_fortune)
+
+
+@app.command()
+def tarot(
+    prompt: str = typer.Argument("Tell me my fortune", help="Prompt for tarot reading")
+) -> None:
+    """Generate a 3-card tarot spread."""
+    def _generate_tarot_reading():
+        from .fortune import FortuneGenerator
+        generator = FortuneGenerator()
+        tarot_reading = generator.generate_tarot(prompt)
+        typer.echo(tarot_reading)
+    
+    _handle_fortune_errors(_generate_tarot_reading)
 
 
 def main() -> None:
