@@ -1,5 +1,5 @@
 [project]
-name = "kismet-fortune"
+name = "gemini-fortune"
 version = "0.2.1"
 description = "An evolutionary take on fortune-mod."
 authors = [
@@ -11,7 +11,7 @@ requires-python = ">=3.9"
 dependencies = [
     "typer>=0.15.1,<0.16.0",
     "prompt-toolkit>=3.0.48,<4.0.0",
-    "google-generativeai>=0.8.3,<0.9.0",
+    "google-genai",
 ]
 
 [project.scripts]

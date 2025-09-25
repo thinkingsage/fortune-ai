@@ -1,4 +1,4 @@
-"""Entry point for running kismet-fortune as a module."""
+"""Entry point for running gemini-fortune as a module."""
 
 from .cli import main
 

@@ -1,7 +1,7 @@
 """Core fortune generation functionality."""
 import os
 from typing import Optional
-import google.generativeai as genai
+import google.genai as genai
 
 
 class FortuneGenerator:
